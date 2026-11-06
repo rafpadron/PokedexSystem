@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pokedex.Validacao", "Pokedex.Validacao\Pokedex.Validacao.csproj", "{E4601655-4DC7-4EAE-B6FF-35D6ADDB9EFC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pokedex.Validacao.Testes", "Pokedex.Validacao.Testes\Pokedex.Validacao.Testes.csproj", "{7ABE4F41-06B3-4484-8898-59CD24F0C351}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PokedexApi", "PokedexApi\PokedexApi.csproj", "{149D5A8F-27D2-4EAB-9241-4D104A86CCE9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E4601655-4DC7-4EAE-B6FF-35D6ADDB9EFC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E4601655-4DC7-4EAE-B6FF-35D6ADDB9EFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E4601655-4DC7-4EAE-B6FF-35D6ADDB9EFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E4601655-4DC7-4EAE-B6FF-35D6ADDB9EFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7ABE4F41-06B3-4484-8898-59CD24F0C351}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7ABE4F41-06B3-4484-8898-59CD24F0C351}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7ABE4F41-06B3-4484-8898-59CD24F0C351}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7ABE4F41-06B3-4484-8898-59CD24F0C351}.Release|Any CPU.Build.0 = Release|Any CPU
+		{149D5A8F-27D2-4EAB-9241-4D104A86CCE9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{149D5A8F-27D2-4EAB-9241-4D104A86CCE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{149D5A8F-27D2-4EAB-9241-4D104A86CCE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{149D5A8F-27D2-4EAB-9241-4D104A86CCE9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

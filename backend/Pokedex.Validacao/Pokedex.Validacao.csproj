@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>Pokedex.Validacao</PackageId>
+    <Version>1.1.0</Version>
+    <Authors>Grupo Pokedex</Authors>
+    <Description>Regras de validação do domínio Pokédex (Pokémon e Treinador).</Description>
+  </PropertyGroup>
+
+</Project>
