@@ -6,17 +6,8 @@ import { AuthService } from './servicos/auth.service';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
-  template: `
-    @if (auth.estaLogado()) {
-      <nav>
-        <strong>Pokédex</strong>
-        <a routerLink="/treinadores" routerLinkActive="ativo">Treinadores</a>
-        <a routerLink="/pokemons" routerLinkActive="ativo">Pokémons</a>
-        <button type="button" class="secundario" (click)="auth.logout()">Sair</button>
-      </nav>
-    }
-    <main><router-outlet /></main>
-  `
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css'
 })
 export class AppComponent {
   auth = inject(AuthService);

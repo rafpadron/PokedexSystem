@@ -20,6 +20,13 @@ public class PokedexContext : DbContext
             .HasForeignKey(p => p.TreinadorId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        // Relacionamento 1:N (Usuário -> Treinador)
+        modelBuilder.Entity<Treinador>()
+            .HasOne(t => t.Usuario)
+            .WithMany()
+            .HasForeignKey(t => t.UsuarioId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<Usuario>()
             .HasIndex(u => u.Login)
             .IsUnique();

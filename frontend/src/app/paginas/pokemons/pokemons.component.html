@@ -1,0 +1,50 @@
+<h1>Pokémons</h1>
+
+<form class="cartao" (ngSubmit)="salvar()">
+  <h2>{{ form.id ? 'Editar Pokémon' : 'Novo Pokémon' }}</h2>
+  <label>Apelido <input name="apelido" [(ngModel)]="form.apelido" /></label>
+  <label>Espécie <input name="especie" [(ngModel)]="form.especie" /></label>
+  <label>Tipo
+    <select name="tipo" [(ngModel)]="form.tipo">
+      @for (t of tipos; track t) { <option [value]="t">{{ t }}</option> }
+    </select>
+  </label>
+  <label>Nível <input name="nivel" type="number" [(ngModel)]="form.nivel" /></label>
+  <label>HP <input name="hp" type="number" [(ngModel)]="form.hp" /></label>
+  <label>Ataque <input name="ataque" type="number" [(ngModel)]="form.ataque" /></label>
+  <label>Defesa <input name="defesa" type="number" [(ngModel)]="form.defesa" /></label>
+  <label>Treinador
+    <select name="treinadorId" [(ngModel)]="form.treinadorId">
+      <option [ngValue]="null">— selecione —</option>
+      @for (t of treinadores; track t.id) { <option [ngValue]="t.id">{{ t.nome }}</option> }
+    </select>
+  </label>
+  @for (e of erros; track e) { <p class="erro">{{ e }}</p> }
+  <div class="acoes">
+    <button type="submit">{{ form.id ? 'Salvar alterações' : 'Cadastrar' }}</button>
+    @if (form.id) { <button type="button" class="secundario" (click)="cancelar()">Cancelar</button> }
+  </div>
+</form>
+
+@if (carregando) { <p>Carregando...</p> }
+@if (erroLista) { <p class="erro">{{ erroLista }}</p> }
+@if (!carregando && pokemons.length === 0 && !erroLista) { <p>Nenhum Pokémon cadastrado.</p> }
+
+@if (pokemons.length) {
+  <table>
+    <thead><tr><th>Apelido</th><th>Espécie</th><th>Tipo</th><th>Nível</th><th>HP</th><th>Atq</th><th>Def</th><th>Treinador</th><th>Ações</th></tr></thead>
+    <tbody>
+      @for (p of pokemons; track p.id) {
+        <tr>
+          <td>{{ p.apelido }}</td><td>{{ p.especie }}</td><td>{{ p.tipo }}</td>
+          <td>{{ p.nivel }}</td><td>{{ p.hp }}</td><td>{{ p.ataque }}</td><td>{{ p.defesa }}</td>
+          <td>{{ nomeTreinador(p.treinadorId) }}</td>
+          <td class="acoes">
+            <button type="button" class="secundario" (click)="editar(p)">Editar</button>
+            <button type="button" class="perigo" (click)="excluir(p)">Excluir</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

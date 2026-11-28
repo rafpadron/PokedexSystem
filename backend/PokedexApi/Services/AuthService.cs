@@ -13,6 +13,9 @@ public interface IAuthService
 {
     /// <summary>Devolve o token, ou null se usuário/senha estiverem errados.</summary>
     Task<LoginResposta?> LoginAsync(LoginEntrada entrada);
+
+    /// <summary>Cria um novo usuário e já devolve o token de acesso.</summary>
+    Task<LoginResposta> RegistrarAsync(LoginEntrada entrada);
 }
 
 public class AuthService : IAuthService
@@ -34,6 +37,28 @@ public class AuthService : IAuthService
         var usuario = await _ctx.Usuarios.FirstOrDefaultAsync(u => u.Login == entrada.Login);
         if (usuario is null || !SenhaHasher.Verificar(entrada.Senha, usuario.SenhaHash))
             return null;
+
+        return GerarToken(usuario);
+    }
+
+    public async Task<LoginResposta> RegistrarAsync(LoginEntrada entrada)
+    {
+        var erros = new List<string>();
+        var login = entrada.Login?.Trim() ?? string.Empty;
+
+        if (login.Length < 3)
+            erros.Add("O usuário deve ter pelo menos 3 caracteres.");
+        if (string.IsNullOrWhiteSpace(entrada.Senha) || entrada.Senha.Length < 6)
+            erros.Add("A senha deve ter pelo menos 6 caracteres.");
+        if (erros.Count > 0)
+            throw new ValidacaoException(erros);
+
+        if (await _ctx.Usuarios.AnyAsync(u => u.Login == login))
+            throw new ValidacaoException("Este usuário já existe.");
+
+        var usuario = new Usuario { Login = login, SenhaHash = SenhaHasher.Gerar(entrada.Senha!) };
+        _ctx.Usuarios.Add(usuario);
+        await _ctx.SaveChangesAsync();
 
         return GerarToken(usuario);
     }

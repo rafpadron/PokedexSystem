@@ -1,1 +1,9 @@
-<router-outlet />
+@if (auth.estaLogado()) {
+  <nav>
+    <strong>Pokédex</strong>
+    <a routerLink="/treinadores" routerLinkActive="ativo">Treinadores</a>
+    <a routerLink="/pokemons" routerLinkActive="ativo">Pokémons</a>
+    <button type="button" class="secundario" (click)="auth.logout()">Sair</button>
+  </nav>
+}
+<main><router-outlet /></main>

@@ -23,4 +23,11 @@ public class AuthController : ControllerBase
 
         return Ok(resposta);
     }
+
+    [HttpPost("registrar")]
+    public async Task<IActionResult> Registrar([FromBody] LoginEntrada entrada)
+    {
+        var resposta = await _service.RegistrarAsync(entrada);
+        return Ok(resposta);
+    }
 }

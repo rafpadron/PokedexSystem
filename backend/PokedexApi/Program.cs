@@ -11,10 +11,12 @@ using PokedexApi.Services;
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
 
-// ---- Banco (EF Core + SQLite) ----
+// ---- Banco ----
 builder.Services.AddDbContext<PokedexContext>(o => o.UseSqlite(config.GetConnectionString("Padrao")));
 
 // ---- Injeção de dependência (R4): serviços registrados aqui e recebidos pelo construtor ----
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IUsuarioAtual, UsuarioAtual>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<ITreinadorService, TreinadorService>();
 builder.Services.AddScoped<IPokemonService, PokemonService>();
@@ -50,7 +52,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 
-// ---- Swagger (para testar com o botão Authorize) ----
+// ---- Swagger ----
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(o =>
 {
@@ -74,7 +76,7 @@ builder.Services.AddSwaggerGen(o =>
 
 var app = builder.Build();
 
-// ---- Banco: aplica as migrations e carrega o seed (os dados persistem entre reinícios) ----
+// ---- Banco ----
 using (var escopo = app.Services.CreateScope())
 {
     var ctx = escopo.ServiceProvider.GetRequiredService<PokedexContext>();

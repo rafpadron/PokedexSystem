@@ -18,11 +18,19 @@ public interface IPokemonService
 public class PokemonService : IPokemonService
 {
     private readonly PokedexContext _ctx;
+    private readonly IUsuarioAtual _usuario;
 
-    public PokemonService(PokedexContext ctx) => _ctx = ctx;
+    public PokemonService(PokedexContext ctx, IUsuarioAtual usuario)
+    {
+        _ctx = ctx;
+        _usuario = usuario;
+    }
+
+    // Só os Pokémon dos treinadores do usuário logado
+    private IQueryable<Pokemon> MeusPokemons => _ctx.Pokemons.Where(p => p.Treinador!.UsuarioId == _usuario.Id);
 
     public async Task<List<PokemonResposta>> ListarAsync() =>
-        await _ctx.Pokemons.AsNoTracking()
+        await MeusPokemons.AsNoTracking()
             .OrderBy(p => p.Apelido)
             .Select(p => new PokemonResposta(p.Id, p.Apelido, p.Especie, p.Tipo, p.Nivel, p.Hp, p.Ataque, p.Defesa, p.TreinadorId))
             .ToListAsync();
@@ -57,7 +65,7 @@ public class PokemonService : IPokemonService
     }
 
     private async Task<Pokemon> BuscarAsync(int id) =>
-        await _ctx.Pokemons.FirstOrDefaultAsync(p => p.Id == id)
+        await MeusPokemons.FirstOrDefaultAsync(p => p.Id == id)
         ?? throw new NaoEncontradoException($"Pokémon {id} não encontrado.");
 
     /// <summary>Valida e devolve o id do treinador. Lança ValidacaoException se algo estiver errado.</summary>
@@ -76,7 +84,7 @@ public class PokemonService : IPokemonService
         var treinadorId = e.TreinadorId!.Value;
 
         // Regras de negócio
-        if (!await _ctx.Treinadores.AnyAsync(t => t.Id == treinadorId))
+        if (!await _ctx.Treinadores.AnyAsync(t => t.Id == treinadorId && t.UsuarioId == _usuario.Id))
             throw new ValidacaoException("O treinador informado não existe.");
 
         var quantidadeNoTime = await _ctx.Pokemons.CountAsync(p => p.TreinadorId == treinadorId && p.Id != idAtual);

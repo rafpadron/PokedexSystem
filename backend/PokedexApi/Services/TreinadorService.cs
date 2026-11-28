@@ -20,11 +20,19 @@ public interface ITreinadorService
 public class TreinadorService : ITreinadorService
 {
     private readonly PokedexContext _ctx;
+    private readonly IUsuarioAtual _usuario;
 
-    public TreinadorService(PokedexContext ctx) => _ctx = ctx;
+    public TreinadorService(PokedexContext ctx, IUsuarioAtual usuario)
+    {
+        _ctx = ctx;
+        _usuario = usuario;
+    }
+
+    // Só os treinadores do usuário logado
+    private IQueryable<Treinador> MeusTreinadores => _ctx.Treinadores.Where(t => t.UsuarioId == _usuario.Id);
 
     public async Task<List<TreinadorResposta>> ListarAsync() =>
-        await _ctx.Treinadores.AsNoTracking()
+        await MeusTreinadores.AsNoTracking()
             .OrderBy(t => t.Nome)
             .Select(t => new TreinadorResposta(t.Id, t.Nome, t.Email, t.Idade))
             .ToListAsync();
@@ -43,7 +51,8 @@ public class TreinadorService : ITreinadorService
         {
             Nome = entrada.Nome!.Trim(),
             Email = entrada.Email!.Trim(),
-            Idade = entrada.Idade
+            Idade = entrada.Idade,
+            UsuarioId = _usuario.Id
         };
         _ctx.Treinadores.Add(treinador);
         await _ctx.SaveChangesAsync();
@@ -97,7 +106,7 @@ public class TreinadorService : ITreinadorService
     }
 
     private async Task<Treinador> BuscarAsync(int id) =>
-        await _ctx.Treinadores.FirstOrDefaultAsync(t => t.Id == id)
+        await MeusTreinadores.FirstOrDefaultAsync(t => t.Id == id)
         ?? throw new NaoEncontradoException($"Treinador {id} não encontrado.");
 
     private async Task ValidarAsync(TreinadorEntrada entrada, int? idAtual)
@@ -107,9 +116,9 @@ public class TreinadorService : ITreinadorService
         if (!resultado.EhValido)
             throw new ValidacaoException(resultado.Erros);
 
-        // Regra de negócio: email único
+        // Regra de negócio: email único entre os treinadores do usuário
         var email = entrada.Email!.Trim().ToLower();
-        var duplicado = await _ctx.Treinadores.AnyAsync(t => t.Email.ToLower() == email && t.Id != idAtual);
+        var duplicado = await MeusTreinadores.AnyAsync(t => t.Email.ToLower() == email && t.Id != idAtual);
         if (duplicado)
             throw new ValidacaoException("Já existe um treinador com este email.");
     }

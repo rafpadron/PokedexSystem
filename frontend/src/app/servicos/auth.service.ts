@@ -14,11 +14,19 @@ export class AuthService {
 
   login(login: string, senha: string): Observable<LoginResposta> {
     return this.http.post<LoginResposta>(`${API_URL}/auth/login`, { login, senha }).pipe(
-      tap(r => {
-        localStorage.setItem(this.chaveToken, r.token);
-        localStorage.setItem(this.chaveExpiracao, r.expiraEm);
-      })
+      tap(r => this.salvarSessao(r))
     );
+  }
+
+  registrar(login: string, senha: string): Observable<LoginResposta> {
+    return this.http.post<LoginResposta>(`${API_URL}/auth/registrar`, { login, senha }).pipe(
+      tap(r => this.salvarSessao(r))
+    );
+  }
+
+  private salvarSessao(r: LoginResposta): void {
+    localStorage.setItem(this.chaveToken, r.token);
+    localStorage.setItem(this.chaveExpiracao, r.expiraEm);
   }
 
   logout(): void {

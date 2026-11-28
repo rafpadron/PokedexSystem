@@ -1,0 +1,21 @@
+<div class="cartao cartao-login">
+  <h1>Pokédex — {{ modoRegistro ? 'Registrar' : 'Login' }}</h1>
+  <form (ngSubmit)="enviar()">
+    <label>Usuário
+      <input name="login" [(ngModel)]="login" required autocomplete="username" />
+    </label>
+    <label>Senha
+      <input name="senha" type="password" [(ngModel)]="senha" required [attr.autocomplete]="modoRegistro ? 'new-password' : 'current-password'" />
+    </label>
+    @for (e of erros; track e) { <p class="erro">{{ e }}</p> }
+    <div class="acoes">
+    @if (modoRegistro) {
+      <button type="submit" [disabled]="carregando">{{ carregando ? 'Registrando...' : 'Registrar' }}</button>
+      <button type="button" (click)="alternarModo()" [disabled]="carregando">Já tenho conta</button>
+    } @else {
+      <button type="submit" [disabled]="carregando">{{ carregando ? 'Entrando...' : 'Entrar' }}</button>
+      <button type="button" (click)="alternarModo()" [disabled]="carregando">Registrar</button>
+    }
+    </div>
+  </form>
+</div>

@@ -10,39 +10,8 @@ import { TreinadorService } from '../../servicos/treinador.service';
   selector: 'app-treinador-detalhe',
   standalone: true,
   imports: [RouterLink],
-  template: `
-    <a routerLink="/treinadores">← Voltar</a>
-    @if (erro) { <p class="erro">{{ erro }}</p> }
-
-    @if (treinador) {
-      <h1>{{ treinador.nome }}</h1>
-      <p>{{ treinador.email }} · {{ treinador.idade }} anos</p>
-
-      @if (poder) {
-        <div class="cartao">
-          <h2>Poder total do time</h2>
-          <p class="destaque">{{ poder.poderTotal }}</p>
-          <p>{{ poder.quantidadePokemons }} Pokémon(s) (soma de HP + ataque + defesa)</p>
-        </div>
-      }
-
-      <h2>Pokémons capturados</h2>
-      @if (pokemons.length === 0) { <p>Este treinador ainda não tem Pokémon.</p> }
-      @if (pokemons.length) {
-        <table>
-          <thead><tr><th>Apelido</th><th>Espécie</th><th>Tipo</th><th>Nível</th><th>HP</th><th>Ataque</th><th>Defesa</th></tr></thead>
-          <tbody>
-            @for (p of pokemons; track p.id) {
-              <tr>
-                <td>{{ p.apelido }}</td><td>{{ p.especie }}</td><td>{{ p.tipo }}</td>
-                <td>{{ p.nivel }}</td><td>{{ p.hp }}</td><td>{{ p.ataque }}</td><td>{{ p.defesa }}</td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      }
-    }
-  `
+  templateUrl: './treinador-detalhe.component.html',
+  styleUrl: './treinador-detalhe.component.css'
 })
 export class TreinadorDetalheComponent implements OnInit {
   private route = inject(ActivatedRoute);

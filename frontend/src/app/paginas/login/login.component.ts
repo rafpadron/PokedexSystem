@@ -8,21 +8,8 @@ import { extrairErros } from '../../servicos/erros';
   selector: 'app-login',
   standalone: true,
   imports: [FormsModule],
-  template: `
-    <div class="cartao cartao-login">
-      <h1>Pokédex — Login</h1>
-      <form (ngSubmit)="entrar()">
-        <label>Usuário
-          <input name="login" [(ngModel)]="login" required autocomplete="username" />
-        </label>
-        <label>Senha
-          <input name="senha" type="password" [(ngModel)]="senha" required autocomplete="current-password" />
-        </label>
-        @for (e of erros; track e) { <p class="erro">{{ e }}</p> }
-        <button type="submit" [disabled]="carregando">{{ carregando ? 'Entrando...' : 'Entrar' }}</button>
-      </form>
-    </div>
-  `
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.css'
 })
 export class LoginComponent {
   private auth = inject(AuthService);
@@ -31,11 +18,20 @@ export class LoginComponent {
   senha = '';
   erros: string[] = [];
   carregando = false;
+  modoRegistro = false;
 
-  entrar(): void {
+  alternarModo(): void {
+    this.modoRegistro = !this.modoRegistro;
+    this.erros = [];
+  }
+
+  enviar(): void {
     this.erros = [];
     this.carregando = true;
-    this.auth.login(this.login, this.senha).subscribe({
+    const acao = this.modoRegistro
+      ? this.auth.registrar(this.login, this.senha)
+      : this.auth.login(this.login, this.senha);
+    acao.subscribe({
       next: () => this.router.navigate(['/treinadores']),
       error: err => { this.erros = extrairErros(err); this.carregando = false; }
     });

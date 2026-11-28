@@ -73,7 +73,12 @@ namespace PokedexApi.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Treinadores");
                 });
@@ -109,6 +114,17 @@ namespace PokedexApi.Migrations
                         .IsRequired();
 
                     b.Navigation("Treinador");
+                });
+
+            modelBuilder.Entity("PokedexApi.Modelos.Treinador", b =>
+                {
+                    b.HasOne("PokedexApi.Modelos.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("PokedexApi.Modelos.Treinador", b =>

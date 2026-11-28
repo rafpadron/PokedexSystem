@@ -11,16 +11,19 @@ public static class DadosIniciais
 
     public static void Popular(PokedexContext ctx)
     {
-        if (!ctx.Usuarios.Any())
+        var usuarioPadrao = ctx.Usuarios.FirstOrDefault(u => u.Login == LoginPadrao);
+        if (usuarioPadrao is null && !ctx.Usuarios.Any())
         {
-            ctx.Usuarios.Add(new Usuario { Login = LoginPadrao, SenhaHash = SenhaHasher.Gerar(SenhaPadrao) });
+            usuarioPadrao = new Usuario { Login = LoginPadrao, SenhaHash = SenhaHasher.Gerar(SenhaPadrao) };
+            ctx.Usuarios.Add(usuarioPadrao);
         }
 
-        if (!ctx.Treinadores.Any())
+        // Os dados de exemplo pertencem ao usuário padrão
+        if (usuarioPadrao is not null && !ctx.Treinadores.Any())
         {
-            var ash = new Treinador { Nome = "Ash Ketchum", Email = "ash@pokedex.com", Idade = 10 };
-            var misty = new Treinador { Nome = "Misty", Email = "misty@pokedex.com", Idade = 10 };
-            var brock = new Treinador { Nome = "Brock", Email = "brock@pokedex.com", Idade = 15 };
+            var ash = new Treinador { Nome = "Ash Ketchum", Email = "ash@pokedex.com", Idade = 10, Usuario = usuarioPadrao };
+            var misty = new Treinador { Nome = "Misty", Email = "misty@pokedex.com", Idade = 10, Usuario = usuarioPadrao };
+            var brock = new Treinador { Nome = "Brock", Email = "brock@pokedex.com", Idade = 15, Usuario = usuarioPadrao };
 
             ash.Pokemons.Add(new Pokemon { Apelido = "Pika", Especie = "Pikachu", Tipo = "Elétrico", Nivel = 25, Hp = 100, Ataque = 55, Defesa = 40 });
             ash.Pokemons.Add(new Pokemon { Apelido = "Chama", Especie = "Charmander", Tipo = "Fogo", Nivel = 12, Hp = 80, Ataque = 52, Defesa = 43 });
